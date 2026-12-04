@@ -214,7 +214,7 @@
     .badges { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin-top: 5px; }
     .skill-badge, .run-badge, .gk-badge, .pos-badge {
       padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
-      cursor: pointer; user-select: none; transition: transform 0.1s;
+      cursor: pointer; user-select: none; transition: transform 0.1s; white-space: nowrap;
     }
     .skill-badge:active, .run-badge:active, .gk-badge:active, .pos-badge:active { transform: scale(0.94); }
     .skill-1 { background: #2a2f3a; color: #c8ced8; }
@@ -729,8 +729,8 @@
             <div class="badges">
               <span class="skill-badge ${skillClass(p.skill)}" onclick="cycleSkill(${i}, event)">${skillLabel(p.skill)}</span>
               <span class="pos-badge" onclick="cyclePosition(${i}, event)">${p.position || 'Attack'}</span>
-              <span class="run-badge ${p.runner === 'Non-runner' ? 'non' : ''}" onclick="toggleRunner(${i}, event)">${p.runner === 'Non-runner' ? 'Non-run' : 'Runner'}</span>
-              <span class="gk-badge ${p.gk ? '' : 'off'}" onclick="toggleGkQuick(${i}, event)">${p.gk ? 'GK' : 'GK?'}</span>
+              <span class="run-badge ${p.runner === 'Non-runner' ? 'non' : ''}" onclick="toggleRunner(${i}, event)">${p.runner === 'Non-runner' ? 'Non-runner' : 'Runner'}</span>
+              <span class="gk-badge ${p.gk ? '' : 'off'}" onclick="toggleGkQuick(${i}, event)">${p.gk ? 'GK' : 'Not GK'}</span>
             </div>
           </div>
           <button class="remove-btn" onclick="removePlayer(${i})">×</button>
